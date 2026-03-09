@@ -32,3 +32,21 @@ export const calculateGradients = (
   
   return { dz, dW, db };
 };
+
+export const calculateUpdateWeights = (
+  wOld: number[][],
+  bOld: number[],
+  dW: number[][],
+  db: number[],
+  learningRate: number
+) => {
+  // W_new = W_old - LR * dW
+  const wNew = wOld.map((row, i) => 
+    row.map((w, j) => w - learningRate * (dW[i]?.[j] || 0))
+  );
+
+  // b_new = b_old - LR * db
+  const bNew = bOld.map((b, i) => b - learningRate * (db[i] || 0));
+
+  return { wNew, bNew };
+};

@@ -5,9 +5,10 @@ import { AlertCircle, Calculator } from 'lucide-react';
 
 interface GradientTabProps {
   probabilities: number[];
+  onCalculate: (dW: number[][], db: number[]) => void;
 }
 
-export const GradientTab: React.FC<GradientTabProps> = ({ probabilities }) => {
+export const GradientTab: React.FC<GradientTabProps> = ({ probabilities, onCalculate }) => {
   const [yInput, setYInput] = useState('{{1, 0, 0}}');
   const [xInput, setXInput] = useState('4.0');
   const [result, setResult] = useState<{ dz: number[], dW: number[][], db: number[] } | null>(null);
@@ -37,6 +38,7 @@ export const GradientTab: React.FC<GradientTabProps> = ({ probabilities }) => {
 
     const grads = calculateGradients(probabilities, yTrue, x);
     setResult(grads);
+    onCalculate(grads.dW, grads.db);
   };
 
   return (
