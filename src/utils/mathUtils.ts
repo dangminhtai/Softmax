@@ -14,3 +14,21 @@ export const calculateSoftmax = (logits: number[]): number[] => {
   const sumExponentials = exponentials.reduce((sum, exp) => sum + exp, 0);
   return exponentials.map((exp) => exp / sumExponentials);
 };
+
+export const calculateGradients = (
+  probabilities: number[],
+  yTrue: number[],
+  x: number[]
+) => {
+  // dz = y_hat - y
+  const dz = probabilities.map((p, i) => p - (yTrue[i] || 0));
+  
+  // db = dz
+  const db = dz;
+  
+  // dW = dz * x^T
+  // dW is a matrix of shape (C, F) where C is classes, F is features
+  const dW = dz.map(dz_c => x.map(x_f => dz_c * x_f));
+  
+  return { dz, dW, db };
+};

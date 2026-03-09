@@ -4,9 +4,13 @@ import { ResultDisplay } from './ResultDisplay';
 import { extractNumbers, calculateSoftmax } from '../utils/mathUtils';
 import { AlertCircle } from 'lucide-react';
 
-export const SoftmaxCalculator: React.FC = () => {
-  const [logits, setLogits] = useState<number[]>([]);
-  const [probabilities, setProbabilities] = useState<number[]>([]);
+interface Props {
+  logits: number[];
+  probabilities: number[];
+  onCalculate: (logits: number[], probs: number[]) => void;
+}
+
+export const SoftmaxCalculator: React.FC<Props> = ({ logits, probabilities, onCalculate }) => {
   const [error, setError] = useState<string | null>(null);
 
   const handleCalculate = (input: string) => {
@@ -15,18 +19,16 @@ export const SoftmaxCalculator: React.FC = () => {
     
     if (parsedNumbers.length === 0) {
       setError('Không tìm thấy số nào trong chuỗi đầu vào. Vui lòng kiểm tra lại.');
-      setLogits([]);
-      setProbabilities([]);
+      onCalculate([], []);
       return;
     }
 
     const calculatedProbs = calculateSoftmax(parsedNumbers);
-    setLogits(parsedNumbers);
-    setProbabilities(calculatedProbs);
+    onCalculate(parsedNumbers, calculatedProbs);
   };
 
   return (
-    <div className="flex flex-col items-center w-full">
+    <div className="flex flex-col items-center w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="w-full max-w-2xl bg-white p-8 rounded-3xl shadow-sm border border-slate-100 mb-8">
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold text-slate-800 mb-2">Tính Toán Softmax</h2>

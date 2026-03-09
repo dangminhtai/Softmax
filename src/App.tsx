@@ -3,24 +3,62 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { SoftmaxCalculator } from './components/SoftmaxCalculator';
+import { GradientTab } from './components/GradientTab';
 
 export default function App() {
+  const [activeTab, setActiveTab] = useState<'softmax' | 'gradient'>('softmax');
+  const [logits, setLogits] = useState<number[]>([]);
+  const [probabilities, setProbabilities] = useState<number[]>([]);
+
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-4xl mx-auto">
-        <header className="text-center mb-12">
+        <header className="text-center mb-10">
           <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-            Softmax Regression Tool
+            Softmax & Gradient Tool
           </h1>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Công cụ hỗ trợ tính toán hàm Softmax từ ma trận đầu vào.
+            Công cụ hỗ trợ tính toán hàm Softmax và Gradient (DL/dW, DL/db).
           </p>
         </header>
 
+        <div className="flex justify-center mb-8">
+          <div className="bg-white p-1 rounded-xl shadow-sm border border-slate-200 inline-flex">
+            <button
+              onClick={() => setActiveTab('softmax')}
+              className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                activeTab === 'softmax'
+                  ? 'bg-indigo-50 text-indigo-700'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              }`}
+            >
+              1. Tính Softmax
+            </button>
+            <button
+              onClick={() => setActiveTab('gradient')}
+              className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                activeTab === 'gradient'
+                  ? 'bg-indigo-50 text-indigo-700'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              }`}
+            >
+              2. Tính Gradient
+            </button>
+          </div>
+        </div>
+
         <main>
-          <SoftmaxCalculator />
+          {activeTab === 'softmax' ? (
+            <SoftmaxCalculator 
+              logits={logits} 
+              probabilities={probabilities} 
+              onCalculate={(l, p) => { setLogits(l); setProbabilities(p); }} 
+            />
+          ) : (
+            <GradientTab probabilities={probabilities} />
+          )}
         </main>
         
         <footer className="mt-16 text-center text-sm text-slate-400">
