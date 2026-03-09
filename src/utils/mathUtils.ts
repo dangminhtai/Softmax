@@ -5,6 +5,15 @@ export const extractNumbers = (input: string): number[] => {
   return matches.map(Number);
 };
 
+export const calculateZ = (w: number[][], x: number[], b: number[]): number[] => {
+  // z = W * x + b
+  // W shape: (C, F), x shape: (F)
+  return w.map((row, i) => {
+    const dotProduct = row.reduce((sum, w_ij, j) => sum + w_ij * (x[j] || 0), 0);
+    return dotProduct + (b[i] || 0);
+  });
+};
+
 export const calculateSoftmax = (logits: number[]): number[] => {
   if (logits.length === 0) return [];
   // Sử dụng maxLogit để tăng tính ổn định số học (numerical stability)
