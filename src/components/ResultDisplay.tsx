@@ -1,0 +1,59 @@
+import React from 'react';
+import { formatProbability, formatPercentage } from '../utils/formatUtils';
+
+interface ResultDisplayProps {
+  logits: number[];
+  probabilities: number[];
+}
+
+export const ResultDisplay: React.FC<ResultDisplayProps> = ({ logits, probabilities }) => {
+  if (logits.length === 0) return null;
+
+  const totalProb = probabilities.reduce((sum, p) => sum + p, 0);
+
+  return (
+    <div className="w-full max-w-2xl mx-auto mt-8 space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+        <h3 className="text-lg font-semibold text-slate-800 mb-4">Kết quả Softmax</h3>
+        
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-slate-200 text-sm text-slate-500">
+                <th className="pb-3 font-medium px-2">Index</th>
+                <th className="pb-3 font-medium px-2">Logit (Input)</th>
+                <th className="pb-3 font-medium px-2">Xác suất (Softmax)</th>
+                <th className="pb-3 font-medium px-2">Phần trăm</th>
+              </tr>
+            </thead>
+            <tbody className="text-sm">
+              {logits.map((logit, index) => (
+                <tr key={index} className="border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors">
+                  <td className="py-3 px-2 font-mono text-slate-500">{index}</td>
+                  <td className="py-3 px-2 font-mono text-slate-700">{logit}</td>
+                  <td className="py-3 px-2 font-mono text-indigo-600 font-medium">
+                    {formatProbability(probabilities[index])}
+                  </td>
+                  <td className="py-3 px-2 font-mono text-emerald-600">
+                    {formatPercentage(probabilities[index])}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot className="border-t-2 border-slate-200">
+              <tr>
+                <td colSpan={2} className="py-3 px-2 font-medium text-slate-700 text-right pr-4">Tổng cộng:</td>
+                <td className="py-3 px-2 font-mono text-indigo-600 font-bold">
+                  {formatProbability(totalProb)}
+                </td>
+                <td className="py-3 px-2 font-mono text-emerald-600 font-bold">
+                  {formatPercentage(totalProb)}
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+};

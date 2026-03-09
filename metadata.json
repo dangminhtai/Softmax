@@ -1,0 +1,5 @@
+{
+  "name": "Softmax Calculator",
+  "description": "Ứng dụng tính toán xác suất Softmax từ ma trận đầu vào.",
+  "requestFramePermissions": []
+}
