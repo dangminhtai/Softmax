@@ -10,6 +10,7 @@ import { SoftmaxTab } from './components/SoftmaxTab';
 import { GradientTab } from './components/GradientTab';
 import { UpdateWeightsTab } from './components/UpdateWeightsTab';
 import { calculateZ, calculateSoftmax, calculateGradients, calculateUpdateWeights } from './utils/mathUtils';
+import { format1DArray, format2DArray } from './utils/formatUtils';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<number>(0);
@@ -59,6 +60,12 @@ export default function App() {
     setBNew(updated.bNew);
 
     setActiveTab(1);
+  };
+
+  const handleNextStep = () => {
+    setWInput(format2DArray(wNew));
+    setBInput(format1DArray(bNew));
+    setActiveTab(0);
   };
 
   const tabs = [
@@ -116,7 +123,7 @@ export default function App() {
           {activeTab === 1 && zi.length > 0 && <LogitsTab wOld={wOld} bOld={bOld} xi={xi} zi={zi} />}
           {activeTab === 2 && probabilities.length > 0 && <SoftmaxTab zi={zi} probabilities={probabilities} />}
           {activeTab === 3 && dW.length > 0 && <GradientTab dz={dz} dW={dW} db={db} />}
-          {activeTab === 4 && wNew.length > 0 && <UpdateWeightsTab wNew={wNew} bNew={bNew} />}
+          {activeTab === 4 && wNew.length > 0 && <UpdateWeightsTab wNew={wNew} bNew={bNew} onNextStep={handleNextStep} />}
         </main>
         
         <footer className="mt-16 text-center text-sm text-slate-400">

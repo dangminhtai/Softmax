@@ -1,12 +1,14 @@
 import React from 'react';
 import { format1DArray, format2DArray } from '../utils/formatUtils';
+import { ArrowRight } from 'lucide-react';
 
 interface UpdateWeightsTabProps {
   wNew: number[][];
   bNew: number[];
+  onNextStep: () => void;
 }
 
-export const UpdateWeightsTab: React.FC<UpdateWeightsTabProps> = ({ wNew, bNew }) => {
+export const UpdateWeightsTab: React.FC<UpdateWeightsTabProps> = ({ wNew, bNew, onNextStep }) => {
   return (
     <div className="w-full max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-slate-100 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="text-center mb-8">
@@ -30,6 +32,14 @@ export const UpdateWeightsTab: React.FC<UpdateWeightsTabProps> = ({ wNew, bNew }
             {format2DArray(wNew)}
           </div>
         </div>
+
+        <button 
+          onClick={onNextStep}
+          className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl transition-colors shadow-sm flex items-center justify-center gap-2 mt-8 cursor-pointer"
+        >
+          <span>Bước tiếp theo</span>
+          <ArrowRight className="w-5 h-5" />
+        </button>
       </div>
     </div>
   );
