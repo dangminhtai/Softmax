@@ -3,15 +3,27 @@ import { extractNumbers } from '../utils/mathUtils';
 import { Play, AlertCircle } from 'lucide-react';
 
 interface DataInputTabProps {
+  wInput: string;
+  setWInput: (val: string) => void;
+  bInput: string;
+  setBInput: (val: string) => void;
+  xInput: string;
+  setXInput: (val: string) => void;
+  yInput: string;
+  setYInput: (val: string) => void;
+  lrInput: string;
+  setLrInput: (val: string) => void;
   onStart: (data: { wOld: number[][], bOld: number[], xi: number[], yi: number[], lr: number }) => void;
 }
 
-export const DataInputTab: React.FC<DataInputTabProps> = ({ onStart }) => {
-  const [wInput, setWInput] = useState('{{0.075, 0.438, -0.361}}');
-  const [bInput, setBInput] = useState('{{0.368, -0.084, -0.284}}');
-  const [xInput, setXInput] = useState('5.5');
-  const [yInput, setYInput] = useState('{{0, 1, 0}}');
-  const [lrInput, setLrInput] = useState('0.2');
+export const DataInputTab: React.FC<DataInputTabProps> = ({ 
+  wInput, setWInput,
+  bInput, setBInput,
+  xInput, setXInput,
+  yInput, setYInput,
+  lrInput, setLrInput,
+  onStart 
+}) => {
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -38,7 +50,7 @@ export const DataInputTab: React.FC<DataInputTabProps> = ({ onStart }) => {
     }
 
     if (wFlat.length !== numClasses * numFeatures) {
-      return setError(`Kích thước w_old (${wFlat.length}) không khớp với ma trận ${numClasses}x${numFeatures}.`);
+      return setError(`Kích thước w_old (${wFlat.length}) không khớp với ma trận ${numClasses}x${numFeatures} (hiện tại w_old có ${wFlat.length} phần tử, cần ${numClasses * numFeatures} phần tử).`);
     }
 
     const wOld: number[][] = [];
@@ -55,31 +67,31 @@ export const DataInputTab: React.FC<DataInputTabProps> = ({ onStart }) => {
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold text-slate-800 mb-2">Tab 0: Nhập Dữ Liệu</h2>
           <p className="text-slate-500 text-sm">
-            Cung cấp các thông số ban đầu để bắt đầu quá trình tính toán.
+            Cung cấp các thông số ban đầu để bắt đầu quá trình tính toán. Hỗ trợ đa biến (multi-variable).
           </p>
         </div>
         
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex flex-col space-y-2">
-              <label className="text-sm font-medium text-slate-700">w_old (hoặc w_init)</label>
-              <input type="text" value={wInput} onChange={(e) => setWInput(e.target.value)} placeholder="Ví dụ: {{0.075, 0.438, -0.361}}" className="p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-sm" />
+              <label className="text-sm font-medium text-slate-700">w_old (Ma trận C x F)</label>
+              <input type="text" value={wInput} onChange={(e) => setWInput(e.target.value)} placeholder="Ví dụ: {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}}" className="p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-sm" />
             </div>
             <div className="flex flex-col space-y-2">
-              <label className="text-sm font-medium text-slate-700">b_old (hoặc b_init)</label>
-              <input type="text" value={bInput} onChange={(e) => setBInput(e.target.value)} placeholder="Ví dụ: {{0.368, -0.084, -0.284}}" className="p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-sm" />
+              <label className="text-sm font-medium text-slate-700">b_old (Vector C class)</label>
+              <input type="text" value={bInput} onChange={(e) => setBInput(e.target.value)} placeholder="Ví dụ: {{0, 0, 0}}" className="p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-sm" />
             </div>
             <div className="flex flex-col space-y-2">
-              <label className="text-sm font-medium text-slate-700">xi (feature vector)</label>
-              <input type="text" value={xInput} onChange={(e) => setXInput(e.target.value)} placeholder="Ví dụ: 5.5" className="p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-sm" />
+              <label className="text-sm font-medium text-slate-700">xi (Vector F feature)</label>
+              <input type="text" value={xInput} onChange={(e) => setXInput(e.target.value)} placeholder="Ví dụ: {{0, 0, 0, 0}}" className="p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-sm" />
             </div>
             <div className="flex flex-col space-y-2">
-              <label className="text-sm font-medium text-slate-700">yi (one-hot vector)</label>
-              <input type="text" value={yInput} onChange={(e) => setYInput(e.target.value)} placeholder="Ví dụ: {{0, 1, 0}}" className="p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-sm" />
+              <label className="text-sm font-medium text-slate-700">yi (One-hot vector)</label>
+              <input type="text" value={yInput} onChange={(e) => setYInput(e.target.value)} placeholder="Ví dụ: {{1, 0, 0}}" className="p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-sm" />
             </div>
             <div className="flex flex-col space-y-2 md:col-span-2">
               <label className="text-sm font-medium text-slate-700">Learning Rate (LR)</label>
-              <input type="text" value={lrInput} onChange={(e) => setLrInput(e.target.value)} placeholder="Ví dụ: 0.2" className="p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-sm" />
+              <input type="text" value={lrInput} onChange={(e) => setLrInput(e.target.value)} placeholder="Ví dụ: 0.1" className="p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-sm" />
             </div>
           </div>
 

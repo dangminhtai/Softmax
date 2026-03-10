@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatProbability } from '../utils/formatUtils';
+import { format1DArray, format2DArray } from '../utils/formatUtils';
 
 interface GradientTabProps {
   dz: number[];
@@ -21,18 +21,14 @@ export const GradientTab: React.FC<GradientTabProps> = ({ dz, dW, db }) => {
         <div>
           <h4 className="text-sm font-medium text-slate-500 mb-2">DL/db (hoặc dz = y_hat - y)</h4>
           <div className="bg-slate-50 p-4 rounded-xl font-mono text-sm text-slate-700 overflow-x-auto">
-            [ {db.map(v => formatProbability(v)).join(', ')} ]
+            {format1DArray(db)}
           </div>
         </div>
 
         <div>
           <h4 className="text-sm font-medium text-slate-500 mb-2">DL/dW (dz * x^T)</h4>
           <div className="bg-slate-50 p-4 rounded-xl font-mono text-sm text-slate-700 overflow-x-auto">
-            {dW.map((row, i) => (
-              <div key={i} className="whitespace-nowrap">
-                [ {row.map(v => formatProbability(v)).join(', ')} ]
-              </div>
-            ))}
+            {format2DArray(dW)}
           </div>
         </div>
       </div>

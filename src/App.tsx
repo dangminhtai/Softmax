@@ -14,7 +14,14 @@ import { calculateZ, calculateSoftmax, calculateGradients, calculateUpdateWeight
 export default function App() {
   const [activeTab, setActiveTab] = useState<number>(0);
   
-  // State
+  // Raw Input State
+  const [wInput, setWInput] = useState('{{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}}');
+  const [bInput, setBInput] = useState('{{0, 0, 0}}');
+  const [xInput, setXInput] = useState('{{0, 0, 0, 0}}');
+  const [yInput, setYInput] = useState('{{1, 0, 0}}');
+  const [lrInput, setLrInput] = useState('0.1');
+
+  // Parsed State
   const [wOld, setWOld] = useState<number[][]>([]);
   const [bOld, setBOld] = useState<number[]>([]);
   const [xi, setXi] = useState<number[]>([]);
@@ -96,7 +103,16 @@ export default function App() {
         </div>
 
         <main>
-          {activeTab === 0 && <DataInputTab onStart={handleStart} />}
+          {activeTab === 0 && (
+            <DataInputTab 
+              wInput={wInput} setWInput={setWInput}
+              bInput={bInput} setBInput={setBInput}
+              xInput={xInput} setXInput={setXInput}
+              yInput={yInput} setYInput={setYInput}
+              lrInput={lrInput} setLrInput={setLrInput}
+              onStart={handleStart} 
+            />
+          )}
           {activeTab === 1 && zi.length > 0 && <LogitsTab wOld={wOld} bOld={bOld} xi={xi} zi={zi} />}
           {activeTab === 2 && probabilities.length > 0 && <SoftmaxTab zi={zi} probabilities={probabilities} />}
           {activeTab === 3 && dW.length > 0 && <GradientTab dz={dz} dW={dW} db={db} />}

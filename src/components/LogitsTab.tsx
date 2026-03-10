@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatProbability } from '../utils/formatUtils';
+import { formatProbability, format1DArray } from '../utils/formatUtils';
 
 interface LogitsTabProps {
   wOld: number[][];
@@ -38,7 +38,7 @@ export const LogitsTab: React.FC<LogitsTabProps> = ({ wOld, bOld, xi, zi }) => {
         <div>
           <h4 className="text-sm font-medium text-slate-500 mb-2">Kết quả zi (Logits vector):</h4>
           <div className="bg-indigo-50 p-4 rounded-xl font-mono text-indigo-700 font-semibold overflow-x-auto">
-            [ {zi.map(z => formatProbability(z)).join(', ')} ]
+            {format1DArray(zi)}
           </div>
         </div>
       </div>

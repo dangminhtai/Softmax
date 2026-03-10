@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatProbability } from '../utils/formatUtils';
+import { format1DArray, format2DArray } from '../utils/formatUtils';
 
 interface UpdateWeightsTabProps {
   wNew: number[][];
@@ -20,18 +20,14 @@ export const UpdateWeightsTab: React.FC<UpdateWeightsTabProps> = ({ wNew, bNew }
         <div>
           <h4 className="text-sm font-medium text-slate-500 mb-2">b_new (b_old - LR * db)</h4>
           <div className="bg-slate-50 p-4 rounded-xl font-mono text-sm text-slate-700 overflow-x-auto">
-            [ {bNew.map(v => formatProbability(v)).join(', ')} ]
+            {format1DArray(bNew)}
           </div>
         </div>
 
         <div>
           <h4 className="text-sm font-medium text-slate-500 mb-2">W_new (W_old - LR * dW)</h4>
           <div className="bg-slate-50 p-4 rounded-xl font-mono text-sm text-slate-700 overflow-x-auto">
-            {wNew.map((row, i) => (
-              <div key={i} className="whitespace-nowrap">
-                [ {row.map(v => formatProbability(v)).join(', ')} ]
-              </div>
-            ))}
+            {format2DArray(wNew)}
           </div>
         </div>
       </div>
